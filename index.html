@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Raval | AI Portfolio</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    .modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:1000;
+}
+
+.modal-content{
+  background:#000;
+  color:var(--neon);
+  font-family:"Share Tech Mono",monospace;
+  max-width:600px;
+  margin:10% auto;
+  padding:20px;
+  border:1px solid var(--neon);
+  white-space: pre-wrap;
+}
+
+.modal-content pre{
+  color: var(--neon);
+  font-size: 0.85rem;
+}
+
+
+
+    .badges{
+  display:flex;
+  gap:8px;
+  margin:10px 0;
+}
+
+.badge{
+  font-size:.7rem;
+  padding:3px 8px;
+  border-radius:4px;
+  font-family:"Share Tech Mono",monospace;
+}
+
+.demo{background:#16a34a;color:#000}
+.code{background:#2563eb;color:#fff}
+
+.project-links{
+  margin-top:12px;
+  display:flex;
+  gap:12px;
+}
+
+.project-links a,
+.project-links button{
+  background:none;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:6px 10px;
+  font-family:"Share Tech Mono",monospace;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+
+    .contact-links{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.contact-links a,
+.copy-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:"Share Tech Mono",monospace;
+  background:none;
+  color:var(--cyan);
+  font-size:1rem;
+  padding:8px 14px;
+  border:1px solid rgba(56,189,248,.3);
+  border-radius:6px;
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+}
+
+.contact-links i{font-size:1.2rem}
+
+.contact-links a:hover,
+.copy-btn:hover{
+  color:var(--neon);
+  border-color:var(--neon);
+  box-shadow:0 0 12px rgba(34,255,136,.6);
+}
+
+/* TOOLTIP */
+.contact-links a::after,
+.copy-btn::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  color:var(--neon);
+  font-size:.75rem;
+  padding:4px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+}
+
+.contact-links a:hover::after,
+.copy-btn:hover::after{
+  opacity:1;
+}
+
+/* COPY STATUS */
+#copy-status{
+  margin-top:15px;
+  font-family:"Share Tech Mono",monospace;
+  color:var(--neon);
+  font-size:.85rem;
+}
+
+
+    .contact i{
+  color: var(--cyan);
+  transition: 0.3s;
+}
+
+.contact i:hover{
+  color: var(--neon);
+  text-shadow: 0 0 12px var(--neon);
+  transform: scale(1.2);
+}
+
+:root {
+  --bg:#05070c;
+  --card:#0f172a;
+  --neon:#22ff88;
+  --cyan:#38bdf8;
+  --purple:#a855f7;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+
+/* GRID BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:40px 40px;
+  z-index:-1;
+}
+
+/* GLOBAL */
+section{padding:80px 20px;max-width:1100px;margin:auto}
+h1,h2,h3{
+  font-family:"Share Tech Mono",monospace;
+  color:var(--neon);
+  text-shadow:0 0 8px rgba(34,255,136,.4);
+}
+p{color:var(--muted);line-height:1.7}
+a{color:var(--cyan);text-decoration:none}
+
+/* HERO */
+.hero{text-align:center;padding-top:120px}
+.hero h1{font-size:2.8rem}
+.cursor{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+
+.hero p{margin-top:12px}
+
+/* TERMINAL BUTTON */
+.btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 22px;
+  border:1px solid var(--neon);
+  color:var(--neon);
+  font-family:"Share Tech Mono",monospace;
+  transition:.3s;
+}
+.btn:hover{
+  background:var(--neon);
+  color:#000;
+  box-shadow:0 0 20px var(--neon);
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.card{
+  background:var(--card);
+  padding:22px;
+  border-radius:10px;
+  border:1px solid rgba(34,255,136,.25);
+  position:relative;
+  transition:.3s;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:10px;
+  box-shadow:0 0 25px rgba(34,255,136,.15);
+  opacity:0;
+  transition:.3s;
+  pointer-events:none; /* 🔥 FIX */
+}
+
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-6px)}
+
+/* SKILLS */
+.skills span{
+  display:inline-block;
+  margin:6px;
+  padding:6px 14px;
+  border:1px solid var(--cyan);
+  border-radius:6px;
+  font-family:"Share Tech Mono",monospace;
+  font-size:.85rem;
+  color:var(--cyan);
+  transition:.3s;
+}
+.skills span:hover{
+  background:var(--cyan);
+  color:#000;
+}
+
+/* CONTACT */
+.contact a{
+  display:block;
+  margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px 20px;
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.active{opacity:1;transform:none}
+.agent-points{
+  margin-top:10px;
+  padding-left:18px;
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+.agent-points li{
+  margin-bottom:6px;
+  list-style:"▸ ";
+}
+.badges{
+  display:flex;
+  gap:8px;
+  margin:10px 0;
+}
+
+.badge{
+  font-size:.7rem;
+  padding:3px 8px;
+  border-radius:4px;
+  font-family:"Share Tech Mono",monospace;
+}
+
+.demo{background:#16a34a;color:#000}
+.code{background:#2563eb;color:#fff}
+
+.project-links{
+  margin-top:12px;
+  display:flex;
+  gap:12px;
+}
+
+.project-links a,
+.project-links button{
+  background:none;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:6px 10px;
+  font-family:"Share Tech Mono",monospace;
+  cursor:pointer;
+  border-radius:4px;
+}
+.project-links a:hover,
+.project-links button:hover{
+  box-shadow: 0 0 12px rgba(56,189,248,.6);
+  transform: translateY(-2px);
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:1000;
+}
+
+.modal-content{
+  background:#000;
+  color:var(--neon);
+  font-family:"Share Tech Mono",monospace;
+  max-width:600px;
+  margin:10% auto;
+  padding:20px;
+  border:1px solid var(--neon);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <h1>&gt; Shubham_Raval<span class="cursor">_</span></h1>
+  <p>AI / ML / Generative AI Intern • Building intelligent systems</p>
+  <a class="btn" href="Shubham_Raval_Resume.pdf" download onclick="downloadResume(event)">
+  <span id="terminal-text">&gt; download_resume.sh</span>
+</a>
+
+</section>
+
+<!-- ABOUT -->
+<section class="reveal">
+  <h2>&gt; About_Me</h2>
+  <p>
+    I am a B.Tech IT final-year student passionate about Artificial Intelligence and
+    Generative AI. I enjoy building practical AI systems such as RAG-based assistants
+    and workflow-driven agents. I believe in learning by building, experimenting,
+    and improving real-world solutions.
+  </p>
+</section>
+<section class="reveal">
+  <h2>&gt; How_I_Think</h2>
+  <pre class="thinking">
+• Understand problem intent first  
+• Decide: RAG or Tool Calling  
+• Break system → Input | Logic | Output  
+• Optimize for correctness, then speed  
+• Prefer simple, explainable architectures
+  </pre>
+</section>
+
+<!-- PROJECTS -->
+<section class="reveal">
+  <h2>&gt; Projects</h2>
+  <div class="grid">
+
+    <div class="card">
+  <h3>Ai customer support agent</h3>
+
+  <div class="badges">
+    <span class="badge demo">WORKFLOW</span>
+    <span class="badge code">AI AGENT</span>
+  </div>
+
+  <p>
+    Intelligent AI agent that understands user intent and decides whether to
+    respond using knowledge or trigger real-world actions via tools.
+  </p>
+
+  <ul class="agent-points">
+    <li>Intent classification (query vs action)</li>
+    <li>RAG-based knowledge responses</li>
+    <li>Tool calling for API actions</li>
+    <li>Workflow-based decision making</li>
+  </ul>
+
+  <div class="project-links">
+    <a href="https://github.com/shubhamravalwork27-dev/ai-customer-support-agent" target="_blank">
+      <i class="fa-brands fa-github"></i> GitHub
+    </a>
+
+    <button onclick="openModal('agent')">
+      <i class="fa-solid fa-terminal"></i> How it works
+    </button>
+  </div>
+</div>
+
+
+    <div class="card">
+  <h3>RAG-based AI Knowledge Assistant</h3>
+
+  <div class="badges">
+    <span class="badge demo">LIVE / LOCAL</span>
+    <span class="badge code">CODE</span>
+  </div>
+
+  <p>
+    AI assistant that answers questions from documents using embeddings,
+    vector search, and LLMs.
+  </p>
+
+  <div class="project-links">
+    <a href="https://github.com/shubhamravalwork27-dev/rag-ai-knowledge-assistant" target="_blank">
+      <i class="fa-brands fa-github"></i> GitHub
+    </a>
+
+    <button onclick="openModal('rag')">
+      <i class="fa-solid fa-terminal"></i> How I built this
+    </button>
+  </div>
+</div>
+
+
+
+
+    <div class="card">
+      <h3>Sahayak – Disaster Prediction App</h3>
+      <p>
+        Frontend development and concept design for an early disaster alert system
+        focused on clarity, usability, and public awareness.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="reveal">
+  <h2>&gt; Skills_Loaded</h2>
+  <div class="skills">
+    <span>Python</span>
+    <span>REST APIs</span>
+    <span>Generative AI</span>
+    <span>RAG Pipelines</span>
+    <span>Embeddings</span>
+    <span>Prompt Engineering</span>
+    <span>LangChain</span>
+    <span>Dify AI</span>
+    <span>Hugging Face</span>
+    <span>Firebase</span>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>Figma</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="reveal contact">
+  <h2>&gt; Send_Signal</h2>
+  <p>Open to internships, learning, and collaboration.</p>
+
+  <div class="contact-links">
+
+    <a href="mailto:shubhamravalwork27@gmail.com" data-tip="> send email">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Email</span>
+    </a>
+
+    <button class="copy-btn" onclick="copyEmail()" data-tip="> copy email">
+      <i class="fa-solid fa-copy"></i>
+      <span>Copy</span>
+    </button>
+
+    <a href="https://github.com/shubhamravalwork27-dev" target="_blank" data-tip="> open GitHub">
+      <i class="fa-brands fa-github"></i>
+      <span>GitHub</span>
+    </a>
+
+    <a href="https://www.linkedin.com/in/shubham-raval-a76251342/" target="_blank" data-tip="> open LinkedIn">
+      <i class="fa-brands fa-linkedin"></i>
+      <span>LinkedIn</span>
+    </a>
+
+  </div>
+
+  <p id="copy-status"></p>
+</section>
+
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span onclick="closeModal()" style="cursor:pointer">✖</span>
+    <pre id="modalText"></pre>
+  </div>
+</div>
+
+
+<footer>
+  © 2026 • AI Pixel Portfolio
+</footer>
+
+<script>
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(r=>{
+    const top=r.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      r.classList.add("active");
+    }
+  });
+});
+function downloadResume(e){
+  e.preventDefault();
+
+  const text = "> executing download_resume.sh...";
+  const el = document.getElementById("terminal-text");
+  let i = 0;
+  el.textContent = "";
+
+  const typing = setInterval(() => {
+    el.textContent += text.charAt(i);
+    i++;
+    if (i === text.length) {
+      clearInterval(typing);
+      setTimeout(() => {
+        window.location.href = "Shubham_Raval_Resume.pdf";
+        el.textContent = "> download complete ✓";
+      }, 400);
+    }
+  }, 40);
+}
+</script>
+<script>
+function copyEmail(){
+  navigator.clipboard.writeText("shubhamravalwork27@gmail.com");
+  const status=document.getElementById("copy-status");
+  status.textContent="> email copied to clipboard ✓";
+  setTimeout(()=>status.textContent="",2000);
+}
+</script>
+<script>
+/* ===== TERMINAL CONTENT ===== */
+const details = {
+  agent: `> AI Customer Support Agent
+Initializing agent...
+Checking intent...
+Decision: Knowledge vs Action
+Knowledge → RAG pipeline
+Action → Tool calling + APIs
+Status: SUCCESS
+Learning: Separation prevents hallucination`,
+
+  rag: `> RAG-based AI Knowledge Assistant
+Loading documents...
+Generating embeddings...
+Storing in vector database...
+Retrieving relevant chunks...
+Generating grounded response...
+Status: COMPLETE`
+};
+
+/* ===== TERMINAL TYPING ===== */
+let typingInterval;
+
+function openModal(key){
+  const modal = document.getElementById("modal");
+  const modalText = document.getElementById("modalText");
+  modalText.textContent = "";
+  modal.style.display = "block";
+
+  const text = details[key];
+  let i = 0;
+
+  clearInterval(typingInterval);
+  typingInterval = setInterval(() => {
+    modalText.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(typingInterval);
+  }, 25);
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+  clearInterval(typingInterval);
+}
+</script>
+</body>
+</html>
