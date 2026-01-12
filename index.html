@@ -215,10 +215,22 @@ a{color:var(--cyan);text-decoration:none}
 
 /* CARDS */
 .grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
+@media (max-width: 900px){
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px){
+  .grid{
+    grid-template-columns: 1fr;
+  }
+}
+
 .card{
   background:var(--card);
   padding:22px;
@@ -451,7 +463,43 @@ footer{
       </p>
     </div>
 
+
+
+
+<div class="card">
+  <h3>AI Job Application Assistant</h3>
+
+  <div class="badges">
+    <span class="badge demo">RAG</span>
+    <span class="badge code">STREAMLIT</span>
   </div>
+
+  <p>
+    AI-powered job application assistant that analyzes resumes, retrieves
+    and ranks relevant job opportunities, and generates professional
+    application emails using Retrieval-Augmented Generation.
+  </p>
+
+  <ul class="agent-points">
+    <li>Resume analysis & keyword extraction</li>
+    <li>RAG-based job retrieval</li>
+    <li>Relevance-based job ranking</li>
+    <li>AI-generated email drafts</li>
+    <li>Multi-profile application tracking</li>
+  </ul>
+
+  <div class="project-links">
+    <a href="https://github.com/shubhamravalwork27-dev/ai-job-application-assistant" target="_blank">
+      <i class="fa-brands fa-github"></i> GitHub
+    </a>
+
+    <button onclick="openModal('job')">
+      <i class="fa-solid fa-terminal"></i> How it works
+    </button>
+  </div>
+</div>
+
+</div>
 </section>
 
 <!-- SKILLS -->
@@ -577,7 +625,18 @@ Generating embeddings...
 Storing in vector database...
 Retrieving relevant chunks...
 Generating grounded response...
-Status: COMPLETE`
+Status: COMPLETE`,
+
+  job: `> AI Job Application Assistant
+Uploading resume...
+Extracting skills & experience...
+Embedding job listings...
+Retrieving relevant jobs (RAG)...
+Ranking jobs by relevance...
+Generating professional email drafts...
+Profile state saved successfully
+Status: READY FOR APPLICATION`
+
 };
 
 /* ===== TERMINAL TYPING ===== */
